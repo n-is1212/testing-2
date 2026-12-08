@@ -146,6 +146,7 @@ background-position: center;
 
 /*FORM*/    
 form { text-align: left; }
+.hp { position: absolute; left: -9999px; }   /* moved off-screen; bots still fill it in */
 label { display: block; margin-bottom: 1rem; font-style: italic; }
 input, select, textarea {
     display: block;

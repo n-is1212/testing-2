@@ -1,7 +1,7 @@
 //==Settings (to be edited)==//
 //Wedding date and time. Format: YYYY-MM-DD HH:MM:SS
 const WEDDING_DATE = new Date("2028-11-12T16:00:00")
-const RSVP_URL = "https://script.google.com/macros/s/AKfycbzUyrWSik3w2_vv2cwSurQM91wlUHcQuo2mwCZQ8wzpqsrOm5SnNUg0rVVeO8KDoM55/exec"
+const RSVP_URL = "https://script.google.com/macros/library/d/1LIPTwkbMOPU4A8pBzLR69MLEPLjRNdv-3qyyQmrtt3agb1RIsaYvDpCC/2https://script.google.com/macros/s/AKfycbzUyrWSik3w2_vv2cwSurQM91wlUHcQuo2mwCZQ8wzpqsrOm5SnNUg0rVVeO8KDoM55/exec"
 
 //==Switching screens==//
 //A function is a reusable set of steps. This one shows one screen and hides the rest
