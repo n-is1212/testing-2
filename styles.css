@@ -1,0 +1,163 @@
+/*Variables, change colors and it updates everywheere, usage with var(--name)*/
+:root {
+    --ivory: #FFF;
+    --paper: #EBE2CF;
+    --sage : #481827;
+    --taupe: #8a8635;
+    --ink: #3a3a34;   
+}
+
+/*Basic styling for the body, setting background color and font family*/
+* { box-sizing: border-box; } /*padding no longer makes boxes wider than you set*/
+
+body {
+    background-color: var(--ivory);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.script { font-family: 'Dancing Script', cursive; font-weight: 400; margin: .2em 0; }
+.big { font-size: 3rem; }
+h1.script { font-size: 3.2rem; }
+.small { font-size: italic; color: var(--ink); margin: .4em 0; }
+.hidden { display: none; }
+
+/*screens, with class ative is shown, all others are hidden*/
+.screen { 
+    display: none; 
+    min-height: 100vh;
+    padding: 2rem 1.2rem;
+    max-width: 480px;  /*keeps it from getting too wide on large screens*/
+    margin: 0 auto;  /*centers the screen on the page*/
+}
+.screen.active { display: block; animation: fade .5s ease; } /*fade in animation for screens*/
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; } /*fade in animation for screens*/
+}
+/* buttons, with class active is shown, all others are hidden*/
+.btn {
+    background: var(--taupe);
+    color: var(--ivory);
+    border: 0;
+    padding: .8rem 1.8rem;
+    font: inherit;
+    letter-spacing: .05em;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+.btn:hover { background: var(--ink); }
+.back { background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer; display: block; } /*back button styling, displayed as a block element*/
+
+/* visible outline when using keyboard (accessibility) */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--ink); /* visible outline for accessibility */
+    outline-offset: 2px;
+}
+
+/*photo booth (strip prints out of a slot)*/
+.booth { position: relative; width: 220px; margin: 1.5rem auto 0; height: 340px; background: var(--paper); overflow: hidden; border: 8px double var(--sage)} /*centers the booth on the page*/
+
+/*The box on top. z-index puts it IN FRONT of the strip, so the strip looks like it comes from inside the box. The box is positioned relative to the booth, so the strip can be positioned absolute inside the booth*/
+.curtain {
+    position: absolute;
+    z-index: 2; /*puts the box in front of the strip*/
+    top: 0; bottom: 0;
+    width: 50%;
+    background: var(--sage);
+    transition: transform 1.2s ease;
+}
+
+.curtain.left { left: 0; }
+.curtain.rght { right: 0; }
+
+/* When JS adds class "open", curtains slide away*/
+.booth.open .left { transform: translateX(-100%)}
+.booth.open .right { transform: translateX(100%);}
+
+.strip{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 110px;
+    margin: 12px auto;
+    background: #fff;
+    overflow: hidden;
+    padding: 6px;
+    transform: translateY(100%); /*initially positions the strip above the tray, so it is hidden*/
+    /* steps(12) makes it move in 12 little jumps, like a machine printing. Change to "ease" for a smooth slide, or change 5s for faste/slower */
+    transition: transform 1.4s ease .6s /*animates the strip sliding down into the tray over 5 seconds, in 12 steps*/  
+}
+.booth.open .strip { transform: translateY(0); } /*when the booth is open, the strip slides down into the tray*/
+
+/*Placeholder photos. Replace with background-image:url(...) in the HTML for real photos*/
+.photo { height: 70px; background: linear-gradient(135deg, #c9c3b0, #8a7f6a); /*placeholder photo styling, with a gradient background to simulate a photo*/
+aspect-ratio: 3 / 4;
+background-size: cover;
+background-position: center;
+} 
+
+/*invitation card*/
+.card {
+    margin-top: 1.5rem;
+    padding: 2rem 1rem;
+    background: var(--paper);
+    border: 1px solid var(--sage);
+    outline: 1px solid var(--sage);
+    outline-offset: -8px; /*outline offset to create a border effect*/
+}
+.date { letter-spacing: .15em; font-size: 1.3rem; margin: .5rem 0;   }/*date styling, with letter spacing and margin*/
+
+.hotspots { display: flex; flex-direction: column; gap: .6rem; margin: 1.5rem 0; } /*container for hotspots, with a gap between each hotspot*/
+.spot {
+    background: var(--ivory);
+    border: 1px solid var(--taupe);
+    font: inherit;
+    font-style: italic;
+    font-size: 1.3rem;
+    padding: .7rem;
+    cursor: pointer;
+    transition: transform .2s; /*adds a smooth transition effect for the transform property when hovering over the hotspot*/ 
+}
+.spot:hover { transform: rotate(-1.5deg) scale(1.03); } /*adds a slight rotation and scale effect when hovering over the hotspot for a playful interaction*/
+
+/*countdown*/
+.countdown { display: flex; justify-content: center; gap: 1rem; margin: 1.5rem 0; } /*container for countdown, with a gap between each countdown item*/
+.countdown div {font-size: .8rem; color: var(--taupe); } /*styling for each countdown item, with a smaller font size and taupe color*/
+.countdown span { display: block; font-size: 1.8rem; color: var(--ink); } /*styling for the countdown numbers, displayed as a block element with a larger font size and ink color*/
+
+/* content pages*/
+.page h3 { font-weight: 600; margin: 1.8rem 0 .2rem; } /*styling for headings on content pages, with a heavier font weight and margin*/
+.swatches { display: flex; justify-content: center; gap: .5rem; } /*container for swatches, with a gap between each swatch*/
+.swatches i { width: 32px; height: 32px; border-radius: 50%; display: block; } /*styling for each swatch, displayed as a block element with a circular shape*/
+.sw1 { background: #f4fbfb; } /*styling for the first swatch with a specific background color*/
+.sw2 { background: #aadddf; } /*styling for the second swatch with a specific background color*/
+.sw3 { background: #85ced1; } /*styling for the third swatch with a specific background color*/
+.sw4 {background: #42aaae; } /*styling for the fourth swatch with a specific background color*/
+.sw5 {background: #348689; } /*styling for the fifth swatch with a specific background color*/
+
+.timeline { list-style: none; padding: 0;} /*styling for the timeline, removing default list styles and adding margin*/
+.timeline li { padding: .4rem 0; border-bottom: 1 px solid var(--paper); } /*styling for each timeline item, with padding and a bottom border*/
+.timeline b { margin-right: .6rem; } /*styling for bold text in the timeline, with a right margin*/
+
+/*FORM*/    
+form { text-align: left; }
+label { display: block; margin-bottom: 1rem; font-style: italic; }
+input, select, textarea {
+    display: block;
+    width: 100%;
+    margin-top: .3rem;
+    padding: .6rem;
+    font:100
+    background: var(--paper);
+    border: 1px solid var(--sage);
+}
+
+/*Respect people who turn off motion in their OS settings. If they have it off, don't animate the strip sliding down into the tray*/
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; } /*removes the transition and animation effects for users who prefer reduced motion*/
+}

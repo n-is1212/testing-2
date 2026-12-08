@@ -1,0 +1,129 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark &amp; Zucker | Wedding</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<body>
+    <!--SCREEN 1: INTRO-->
+    <section id="intro" class="screen active">
+        <p class="small">Your are invited to the wedding of</p>
+        <h1 class="script">Name &amp; Name</h1>
+        <!--the booth-->
+        <div class="booth">
+            <div class="box">
+                <p class="box-label">Photo Booth</p>
+                <div class="slot"></div>
+        </div>
+<!--photo tray-->
+        <div class="tray">
+            <div class="strip">
+                <div class="photo" style="background-image: url('photos/mark.jpg')"></div>
+                <div class="photo" style="background-image: url('photos/mark.jpg')"></div>
+                <div class="photo" style="background-image: url('photos/mark.jpg')"></div>
+                <div class="photo" style="background-image: url('photos/mark.jpg')"></div>
+            </div>  
+        </div>      
+        </div>
+
+<button id="revealBtn" class="btn">Press to reveal</button>   
+<button id="openBtn" class="btn hidden" data-go="invite">Open the invitation</button>
+</section>
+
+<!--SCREEN 2:Invitation-->
+<section id="invite" class="screen">
+    <div class="card">
+        <p class="small">Your are invited to the wedding of</p>
+        <h2 class="script big">Name &amp; Name</h2>
+        <p class="date">12 November 2028</p>
+        <p class="small">Venue Name, City</p>
+
+        <nav class="hotspots">
+            <button class="spot" data-go="details">Details</button>
+            <button class="spot" data-go="rsvp">RSVP</button>
+            <button class="spot" data-go="story">Our Story</button>
+        </nav>
+
+        <!--Countdown Timer-->
+        <p class="small">Counting down to the big day</p>
+        <div class="countdown">
+            <div><span id="cd-days">00</span> days</div>
+            <div><span id="cd-hours">00</span> hours</div>
+            <div><span id="cd-mins">00</span> mins</div>  
+            <div><span id="cd-secs">00</span> secs</div>
+        </div>    
+    </div>
+</section>
+
+<!--SCREEN 3: DETAILS-->
+<section id="details" class="screen page">
+    <button class="back" data-go="invite">&larr; Back</button>
+    <h2 class="script big">The Details</h2>
+
+    <h3>Dress Code</h3>
+    <p>Aquamarine, please.</p>
+    <!--change colours in style.css (.sw1 to .sw5)-->
+
+    <div class="swatches"><i class="sw1"></i><i class="sw2"></i><i class="sw3"></i><i class="sw4"></i><i class="sw5"></i></div>
+
+    <h3>Timeline</h3>
+    <ul class="timeline">
+        <li><b>4:00pm</b> Ceremony</li>
+        <li><b>5:00pm</b> Cocktail</li>
+        <li><b>6:00pm</b> Dinner</li>
+        <li><b>8:00pm</b> Twerking</li>
+    </ul>
+
+    <h3>Travel</h3>
+    <p>Parking suggestions</p>   
+</section>
+
+<!--Screen 4: RSVP Form-->
+<section id="rsvp" class="screen page">
+    <button class="back" data-go="invite">&larr; Back</button>
+    <h2 class="script big">RSVP</h2>
+
+    <form id="rsvpForm">
+        <label>Your Full Name
+        <input type="text" name="name" required>
+        </label>
+
+        <label>Will you attend?
+            <select name="attending" required>
+                <option value="">Select</option>
+                <option value="yes">Yes</option>
+                <option value="no">Yes</option>
+            </select>
+        </label>
+        
+        <label>Number of Guests
+            <input type="number" name="guests" min="1" max="5" value="1">
+        </label>
+
+        <label>A song that gets you to twerk
+            <input type="text" name="song">
+        </label>
+
+        <button class="btn" type="submit">Send my reply</button>
+        <p id="formMsg" class="small" role="status"></p>
+    </form>
+</section>
+
+<!--Screen 5: Our Story-->
+<section id="story" class="screen page">
+    <button class="back" data-go="invite">&larr; Back</button>
+    <h2 class="script big">Our Story</h2>
+
+    <p>How we met, how we fell in love, and how we got engaged.</p>
+    <p>Tell your story here. Add photos if you like.</p>
+</section>
+
+<script src="doc.js"></script> <!--connects with js, has to go last-->
+</body>
+</html>
+
